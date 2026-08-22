@@ -448,8 +448,17 @@ export class AppController {
       this.targetSwatch.classList.toggle('is-hit', frame.feedback?.outcome === 'hit');
       this.targetSwatch.classList.toggle('is-miss', frame.feedback?.outcome === 'miss');
       this.targetSwatch.style.transform = `scale(${1 + (state === 'active' ? Math.sin(timestamp * 0.006) * 0.045 : 0)})`;
-    } else if (!this.countdownUntil) {
-      this.shell.elements.feedbackValue.textContent = state === 'ready' ? 'LISTO CUANDO TÚ' : '—';
+    } else {
+      this.shell.elements.comboValue.textContent = '0';
+      this.shell.elements.accuracyValue.textContent = '—';
+      this.shell.elements.bpmValue.textContent = '—';
+      this.shell.elements.progressValue.textContent = '0%';
+      this.shell.elements.progressBar.style.width = '0%';
+      this.comboTrack.style.width = '0%';
+      this.shell.elements.targetValue.textContent = '—';
+      this.targetSwatch.classList.remove('is-hit', 'is-miss');
+      this.targetSwatch.style.transform = 'scale(1)';
+      if (!this.countdownUntil) this.shell.elements.feedbackValue.textContent = state === 'ready' ? 'LISTO CUANDO TÚ' : '—';
     }
   }
 
