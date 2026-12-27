@@ -1,23 +1,23 @@
 # NEON STEP
 
-Piso de baile digital controlado por una cámara cenital. El sistema detecta ambos pies, transforma sus coordenadas mediante una homografía calibrada y evalúa cada paso contra una secuencia musical en una cuadrícula 4×4.
+NEON STEP aplica visión computacional a una pista digital de baile. Detecta ambos pies, transforma sus coordenadas mediante una homografía calibrada y evalúa la sincronización de cada paso con una secuencia musical en una cuadrícula 4×4.
 
-> Proyecto local de portafolio · MVP ejecutable · sin backend · procesamiento de vídeo en el dispositivo
+**Stack:** TypeScript, MediaPipe Pose Landmarker, Web Workers, Canvas 2D, Web Audio y Vitest.
 
-## Demo local
+## Ejecutar localmente
 
 ```bash
 npm install
 npm run dev
 ```
 
-Abre la URL que muestre Vite. Para una prueba inmediata, pulsa **Probar replay**: no requiere cámara ni permisos y usa landmarks sintéticos deterministas. La demo publicada todavía no está configurada; no se ha hecho ningún despliegue externo.
+Abre la URL que muestre Vite. Para reproducir una sesión de evaluación, pulsa **Probar replay** y utiliza las secuencias de prueba incluidas.
 
 ## Funcionalidad
 
 - Onboarding de permisos, compatibilidad, colocación de cámara y calibración de cuatro esquinas.
 - Pose Landmarker de MediaPipe dentro de `workers/vision.worker.ts` para la ruta de cámara.
-- Replay/mock de landmarks, útil para QA, demos y pruebas reproducibles sin hardware.
+- Secuencias de landmarks deterministas para QA y pruebas reproducibles.
 - Homografía cámara → piso, espejo horizontal, confidence gating, smoothing temporal y asignación a celdas.
 - Modos canción, entrenamiento y libre; cuenta regresiva, anticipación de 650 ms, hit, early, late, miss, combo, multiplicador, BPM, pausa, reinicio y resultados.
 - Canvas 2D independiente del loop de inferencia con pulso de objetivo, onda de paso, partículas con object pooling y feedback de tracking.
@@ -81,7 +81,7 @@ npm run preview   # servir dist localmente
 - `npm run build`: correcto; Vite genera el bundle de cliente y el bundle separado del Worker.
 - Prueba manual en navegador: replay, tracking good, cuenta regresiva, scoring, pausa/reanudación, settings, calibración y resultados; consola sin warnings ni errores.
 - Medición de replay observada con diagnósticos: aproximadamente 60.6 FPS visuales, 1.2 ms de latencia de fixture, 98% de confianza y 0 frames descartados.
-- La solicitud de permiso de cámara no se aceptó durante esta verificación automatizada; el flujo está implementado, pero la comprobación final con una cámara física debe hacerse en el entorno de demostración.
+- Consulta [PROJECT_STATUS.md](PROJECT_STATUS.md) para el alcance exacto de la verificación y las comprobaciones pendientes.
 
 ## Limitaciones conocidas
 
